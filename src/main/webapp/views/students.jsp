@@ -100,6 +100,32 @@ table tr:hover{
     background:#dbe9ff;
 }
 
+.edit-btn{
+    background:#0d6efd;
+    color:white;
+    padding:8px 15px;
+    text-decoration:none;
+    border-radius:5px;
+    font-size:14px;
+}
+
+.edit-btn:hover{
+    background:#084298;
+}
+
+.delete-btn{
+    background:#dc3545;
+    color:white;
+    padding:8px 15px;
+    text-decoration:none;
+    border-radius:5px;
+    font-size:14px;
+}
+
+.delete-btn:hover{
+    background:#bb2d3b;
+}
+
 /* Button */
 
 .btn{
@@ -128,6 +154,7 @@ font-size:18px;
 padding-top:25px;
 color:blue;
 }
+
 </style>
 
 </head>
@@ -145,7 +172,7 @@ CourseEnroll
 <li><a href="/">Home</a></li>
 <li><a href="/register">Register</a></li>
 <li><a href="/courses">Courses</a></li>
-<li><a href="/students">Students</a></li>
+<!-- <li><a href="/getAllstudents">Students</a></li> -->
 </ul>
 
 </nav>
@@ -156,13 +183,14 @@ CourseEnroll
 
 <h2>All Enrolled Students</h2>
 
-<a href="/register" class="btn">+ Add New Student</a>
+<a href="/enroll" class="btn">+ Add New Student</a>
 
 <table>
 
 <tr>
     <th>ID</th>
     <th>Name</th>
+    
     <th>Course</th>
     <th>Email</th>
     <th>Address</th>
@@ -170,6 +198,8 @@ CourseEnroll
     <th>Gender</th>
     <th>Fees</th>
     <th>Mobile No</th>
+    <th>Update</th>
+    <th>Delete</th>
 </tr>
 
 <c:forEach var="student" items="${students}">
@@ -185,6 +215,19 @@ CourseEnroll
 <td>${student.gender}</td>
 <td>₹ ${student.courseFees}</td>
 <td>${student.mobileno}</td>
+
+
+<td>
+        <a href="/edit/${student.id}" class="edit-btn">Edit</a>
+    </td>
+
+    <td>
+        <a href="/delete/${student.id}"
+           class="delete-btn"
+           onclick="return confirm('Are you sure you want to delete this student?')">
+           Delete
+        </a>
+    </td>
 
 </tr>
 

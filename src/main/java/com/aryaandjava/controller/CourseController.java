@@ -40,6 +40,40 @@ public class CourseController {
 	
 	
 	
+	
+	
+	@GetMapping("/edit/{id}")
+	public String editStudent(@PathVariable int id, Model model)
+	{
+	    Student student = studentRepository.findById(id).orElse(null);
+
+	    model.addAttribute("student", student);
+
+	    return "update-student";
+	}
+	
+	@PostMapping("/update")
+	public String updateStudent(Student student)
+	{
+	    studentService.saveStudent(student);
+
+	    return "redirect:/getAllStudents";
+	}
+	
+	@GetMapping("/delete/{id}")
+	public String deleteStudent(@PathVariable int id)
+	{
+	    studentService.deleteStudent(id);
+
+	    return "redirect:/getAllStudents";
+	}	
+	
+	
+
+	
+	
+	
+	
 @GetMapping	("/courses")
 public String getCourses()
 {

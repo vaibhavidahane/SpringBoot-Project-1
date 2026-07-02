@@ -45,6 +45,15 @@ StudentRepository repository;
 	
 	
 	
+	public void deleteStudent(int id)
+	{
+	    repository.deleteById(id);
+	}
+	
+	
+	
+	
+	
 public StudentDto getById(int id)
 {
 	Student student= null;
@@ -92,5 +101,6 @@ public Student saveStudent(Student student)
 	
 	return savedStudent;
 }
-	
+
+
 }
